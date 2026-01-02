@@ -1,0 +1,63 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+    <head> 
+        <meta charset="UTF-8"> 
+        <title>Dynamic Website</title> 
+        <style> 
+        body { 
+            font-family: Arial, sans-serif; 
+            padding: 20px; 
+            background-color: #f2f2f2; 
+            transition: background-color 0.5s ease; 
+        } 
+        button, input, textarea {  
+            margin: 10px 0;  
+            padding: 8px;  
+        } 
+        #liveOutput {  
+            font-weight: bold;       
+            color: #333; 
+        } 
+        #formMessage {  
+            margin-top: 10px;   
+        } 
+        </style> 
+    </head> 
+    <body>
+        <h1> <center> Dynamic Website with Java script Event Handling </center></h1> 
+        <button onclick="changeColor()">Change Background</button> 
+        <div> 
+            <input type="text" id="nameInput" placeholder="Enter your name"> 
+            <p id="liveOutput">Your name will appear here...</p> 
+        </div> 
+        <form onsubmit="submitForm(event)"> 
+            <textarea id="feedback" placeholder="Your feedback..."></textarea> <br> 
+            <button type="submit">Submit</button> 
+            <p id="formMessage"></p> 
+        </form> 
+        <script> 
+        function changeColor() { 
+            const colors = ['#ffdddd', '#ddffdd', '#ddddff', '#ffffcc', '#ccffff'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)]; 
+            document.body.style.backgroundColor = randomColor; 
+        } 
+        document.getElementById('nameInput').addEventListener('input', function (e) { 
+            const text = e.target.value.trim(); 
+            document.getElementById('liveOutput').textContent = text ? `Hello, ${text}!` : 'Your name will appear here...'; 
+        }); 
+        function submitForm(event) { 
+            event.preventDefault();
+            const feedback = document.getElementById('feedback').value.trim();       
+            const message = document.getElementById('formMessage');       
+            if (feedback) { 
+                message.textContent = 'Thank you for your feedback!';         
+                message.style.color = 'green'; 
+            } 
+            else { 
+                message.textContent = 'Please enter feedback.';       
+                message.style.color = 'red'; 
+            } 
+        } 
+        </script> 
+    </body>
+</html> 

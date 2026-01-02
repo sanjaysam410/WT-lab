@@ -1,0 +1,55 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+    <head> 
+        <meta charset="UTF-8"> 
+        <title>DOM Manipulation Example</title> 
+        <style> 
+        body { 
+            font-family: Arial, sans-serif; 
+            padding: 20px; 
+        } 
+        #itemList { 
+            margin-top: 10px; 
+        } 
+        li { 
+            margin: 5px 0; 
+        } 
+        .highlight { 
+            background-color: yellow; 
+        } 
+        </style> 
+    </head> 
+    <body> 
+        <h1>JavaScript DOM Manipulation</h1> 
+        <input type="text" id="newItem" placeholder="Enter item"> 
+        <button onclick="addItem()">Add Item</button> 
+        <button onclick="highlightItems()">Highlight Items</button> 
+        <button onclick="removeLastItem()">Remove Last</button>   
+        <ul id="itemList"> 
+            <li>Example Item 1</li> 
+            <li>Example Item 2</li> 
+        </ul>   
+        <script> 
+        function addItem() {
+            const input = document.getElementById('newItem');       
+            const text = input.value.trim(); 
+            if (text) { 
+                const li = document.createElement('li');  
+                li.textContent = text;         
+                document.getElementById('itemList').appendChild(li); 
+                input.value = ''; 
+            } 
+        } 
+        function highlightItems() { 
+            const items = document.querySelectorAll('#itemList li');       
+            items.forEach(item => item.classList.toggle('highlight')); 
+        } 
+        function removeLastItem() { 
+            const list = document.getElementById('itemList');       
+            if (list.lastElementChild) { 
+                list.removeChild(list.lastElementChild); 
+                } 
+        } 
+        </script> 
+    </body> 
+</html> 
